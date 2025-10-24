@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<!-- Esta es la página principal del sitio web TechShop -->
+<html>
+    <head th:replace="~{general/vistaGeneral :: head}"/>
+
+    <body>
+        <header th:replace="~{general/vistaGeneral :: header}"/>
+
+        <section th:replace="~{libro/indexLibro :: agregar}"/>
+        <section th:replace="~{libro/indexLibro :: listado}"/>
+        <section th:replace="~{libro/indexLibro :: confirmarEliminar}"/>
+        <section th:replace="~{general/vistaGeneral :: mostrarToast}"/>
+
+        <footer th:replace="~{general/vistaGeneral :: footer}"/>
+    </body>
+</html>

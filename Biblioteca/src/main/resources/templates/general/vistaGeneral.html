@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"      
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head th:fragment="head">
+    <title>Mi Biblioteca</title>
+    <meta charset="UTF-8"/>
+    <link th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" rel="stylesheet"/>
+    <link th:href="@{/webjars/font-awesome/css/all.css}" rel="stylesheet"/>
+    <link th:href="@{/css/estilos.css}" rel="stylesheet"/>
+    <script th:src="@{/js/rutinas.js}"></script>
+    <script th:src="@{/webjars/jquery/jquery.min.js}"></script>
+    <script th:src="@{/webjars/popper.js/umd/popper.min.js}"></script>
+    <script th:src="@{/webjars/bootstrap/js/bootstrap.min.js}"></script>        
+</head>
+<body>
+
+<header th:fragment="header" class="header">
+    <nav class="navbar navbar-expand-sm p-0">
+        <div class="container">                    
+            <a th:href="@{/}" class="navbar-brand">Mi Biblioteca</a>
+            <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+                <ul class="navbar-nav">
+                    <li class="nav-item px-2"><a class="nav-link" th:href="@{/}">Inicio</a></li>
+                    <li class="nav-item px-2"><a class="nav-link" th:href="@{/categoria/mostrar}">Categorías</a></li>
+                    <li class="nav-item px-2"><a class="nav-link" th:href="@{/libro/listado}">Libros</a></li>
+                    <li class="nav-item px-2"><a class="nav-link" th:href="@{/feedback/listado}">Feedback</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <section id="main-header" class="py-2 bg-success text-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h1><i class="fas fa-book"></i> Bienvenido a la Biblioteca de la fide</h1>
+                </div>
+            </div>
+        </div>
+    </section>
+</header>
+
+<section id="sobre-nosotros" class="py-5 bg-light">
+    <div class="container text-center">
+        <h2 class="mb-4 text-success"><i class="fas fa-info-circle"></i> Sobre Nosotros</h2>
+        <p class="lead mx-auto" style="max-width:800px;">
+            Esta biblioteca es parte de una práctica del curso de Diseño de Aplicaciones Web y Patrones. 
+            Permite explorar conceptos de desarrollo web con Spring Boot, Thymeleaf, Bootstrap y MySQL.
+        </p>
+        <p class="mx-auto" style="max-width:800px;">
+            Aquí podrás navegar por categorías, consultar libros y enviar sugerencias o quejas.
+        </p>
+        <p class="mx-auto" style="max-width:800px; font-weight:bold; color:#27ae60;">
+            ¡Navega por la web!
+        </p>
+    </div>
+</section>
+
+<footer th:fragment="footer" class="p-2 mt-5 bg-info text-white">
+    <p class="lead text-center">Todos los derechos reservados &COPY; by Rach</p>
+</footer>
+
+<section th:fragment="mostrarToast">
+    <div aria-live="polite" aria-atomic="true" 
+         class="position-fixed top-50 start-50 translate-middle" style="z-index: 1080;">                
+        <div th:if="${error}" class="toast show"
+             role="alert"
+             aria-live="assertive"                     
+             aria-atomic="true"
+             data-bs-autohide="true">
+            <div class="toast-header text-white bg-danger">
+                <i class="fa-solid fa-bomb"></i> <strong class="me-auto">Error</strong>
+            </div>
+            <div class="toast-body">
+                <p>[[${error}]]</p>
+                <div class="mt-2 pt-2 border-top text-center">
+                    <button type="button" class="btn btn-secondary btn-sm" 
+                            data-bs-dismiss="toast">Cerrar</button>
+                </div>
+            </div>
+        </div>
+        <div th:if="${todoOk}" class="toast show"
+             role="status"
+             aria-live="polite"
+             aria-atomic="true"
+             data-bs-autohide="true">
+            <div class="toast-header text-white bg-success">
+                <i class="fa-solid fa-square-check"></i> <strong class="me-auto">Atención</strong>
+            </div>
+            <div class="toast-body">
+                <p>[[${todoOk}]]</p>
+                <div class="mt-2 pt-2 border-top text-center">
+                    <button type="button" class="btn btn-secondary btn-sm" 
+                            data-bs-dismiss="toast">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>
